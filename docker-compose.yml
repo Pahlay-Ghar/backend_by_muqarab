@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: pehlay_ghar_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: pehlay_ghar
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - pehlay_ghar_net
+
+  redis:
+    image: redis:7
+    container_name: pehlay_ghar_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - pehlay_ghar_net
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.3
+    container_name: pehlay_ghar_search
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+    ports:
+      - "7700:7700"
+    volumes:
+      - meili_data:/meili_data
+    networks:
+      - pehlay_ghar_net
+
+networks:
+  pehlay_ghar_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  meili_data:
